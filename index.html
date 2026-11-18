@@ -1,109 +1,147 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/">
-
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <meta name="google-site-verification" content="LuBflLmEvsgsyb2gijbSZMgwHfJXx-iDXY9bOl3xI20" />
-
-  <!-- iOS meta tags & icons -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="cta">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>cta</title>
-  <link rel="manifest" href="manifest.json">
-
-  <meta name="google-signin-client_id" content="864631967878-b5d1q00lgt88fl0kl8fph2jeu7pvjguo.apps.googleusercontent.com">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183ce2">
+  <meta name="google-site-verification" content="LuBflLmEvsgsyb2gijbSZMgwHfJXx-iDXY9bOl3xI20">
+  <meta name="description" content="The personal portfolio of Hiram Hernandez. Explore my work in IT operations, endpoint support, and software development. Based in Fort Worth, TX.">
+  <title>Hiram Hernandez — IT & Software</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/barlow-condensed-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/barlow-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=text-opening-2">
+  <script src="app.js?v=visual-4" defer></script>
 </head>
 <body>
-  <script src="https://apis.google.com/js/platform.js" async defer></script>
-  <!-- This script installs service_worker.js to provide PWA functionality to
-       application. For more information, see:
-       https://developers.google.com/web/fundamentals/primers/service-workers -->
-  <script>
-    var serviceWorkerVersion = '3163310525';
-    var scriptLoaded = false;
-    function loadMainDartJs() {
-      if (scriptLoaded) {
-        return;
-      }
-      scriptLoaded = true;
-      var scriptTag = document.createElement('script');
-      scriptTag.src = 'main.dart.js';
-      scriptTag.type = 'application/javascript';
-      document.body.append(scriptTag);
-    }
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="identity" href="#top" aria-label="Hiram Hernandez, back to top">HH<span aria-hidden="true">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#experience">IT work</a>
+      <a href="#software">Software</a>
+      <a class="nav-contact" href="#contact">Get in touch <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="name">
+      <div class="hero-layout">
+        <h1 id="name" aria-label="Hiram Hernandez"><span class="first-name" aria-hidden="true"><span class="name-letter">H</span><span class="name-letter">I</span><span class="name-letter">R</span><span class="name-letter">A</span><span class="name-letter">M</span></span><span class="last-name" aria-hidden="true"><span class="surname-text">HERNANDEZ</span></span></h1>
+        <div class="hero-intro">
+          <p class="role">IT support.<br>Endpoint administration.</p>
+          <div class="hero-description">
+            <p class="hero-copy">Hi, I’m Hiram. I’ve spent four years leading IT operations, supporting people and their devices. I also build software.</p>
+            <a class="hero-link" href="#experience">Get to know my work <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19h14V5"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <p>Based in Fort Worth, TX</p>
+        <a href="#experience" aria-label="Explore my IT work"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M18 3v28M6 19l12 12 12-12"/></svg></a>
+      </div>
+    </section>
 
-    if ('serviceWorker' in navigator) {
-      // Service workers are supported. Use them.
-      window.addEventListener('load', function () {
-        // Wait for registration to finish before dropping the <script> tag.
-        // Otherwise, the browser will load the script multiple times,
-        // potentially different versions.
-        var serviceWorkerUrl = 'flutter_service_worker.js?v=' + serviceWorkerVersion;
-        navigator.serviceWorker.register(serviceWorkerUrl)
-          .then((reg) => {
-            function waitForActivation(serviceWorker) {
-              serviceWorker.addEventListener('statechange', () => {
-                if (serviceWorker.state == 'activated') {
-                  console.log('Installed new service worker.');
-                  loadMainDartJs();
-                }
-              });
-            }
-            if (!reg.active && (reg.installing || reg.waiting)) {
-              // No active web worker and we have installed or are installing
-              // one for the first time. Simply wait for it to activate.
-              waitForActivation(reg.installing || reg.waiting);
-            } else if (!reg.active.scriptURL.endsWith(serviceWorkerVersion)) {
-              // When the app updates the serviceWorkerVersion changes, so we
-              // need to ask the service worker to update.
-              console.log('New service worker available.');
-              reg.update();
-              waitForActivation(reg.installing);
-            } else {
-              // Existing service worker is still good.
-              console.log('Loading app from service worker.');
-              loadMainDartJs();
-            }
-          });
+    <section class="experience section-wrap" id="experience" aria-labelledby="experience-heading">
+      <div class="experience-grid">
+        <div class="experience-intro">
+          <h2 id="experience-heading">HANDS-ON<br>IT.</h2>
+          <p class="large-copy">I managed device lifecycles, supported users, and maintained networks and AV systems.</p>
+          <p>As IT Director, I handled technical troubleshooting, documented recurring processes, trained staff, and coordinated with vendors.</p>
+          <p class="employer"><strong>IT Director</strong><br>July 2022–July 2026</p>
+          <div class="work-choices" role="group" aria-label="Choose an area of my IT work" hidden>
+            <p>Pick a part of my work.</p>
+            <button type="button" aria-pressed="true" aria-controls="work-endpoints" data-work="work-endpoints">Devices<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+            <button type="button" aria-pressed="false" aria-controls="work-people" data-work="work-people">People<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+            <button type="button" aria-pressed="false" aria-controls="work-networks" data-work="work-networks">Networks<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="evidence-list" aria-label="Explore IT responsibilities">
+          <details id="work-endpoints" open>
+            <summary><span>Endpoints</span><span class="detail-symbol" aria-hidden="true"></span></summary>
+            <div class="evidence-body">
+              <h3 class="work-title">AT THE<br>DEVICE.</h3>
+              <p class="evidence-lead">From enrollment to everyday support.</p>
+              <p>I managed Apple device enrollment, applications, and device lifecycle, alongside hands-on Windows, macOS, and Linux support.</p>
+              <ul class="lifecycle" aria-label="Areas of endpoint responsibility"><li>Enrollment</li><li>Applications</li><li>Device lifecycle</li><li>Support</li></ul>
+              <p class="tool-line">Apple device management · Cross-platform support</p>
+            </div>
+          </details>
+          <details id="work-people">
+            <summary><span>People & support</span><span class="detail-symbol" aria-hidden="true"></span></summary>
+            <div class="evidence-body">
+              <h3 class="work-title">WITH<br>PEOPLE.</h3>
+              <p class="evidence-lead">Technical work needs a human explanation.</p>
+              <p>I supported staff, documented recurring processes, trained people on their tools, and coordinated with vendors when an issue needed outside help.</p>
+              <ul class="lifecycle" aria-label="Areas of support responsibility"><li>User support</li><li>Documentation</li><li>Staff training</li><li>Vendor coordination</li></ul>
+              <p class="tool-line">Troubleshooting · Documentation · Staff training</p>
+            </div>
+          </details>
+          <details id="work-networks">
+            <summary><span>Networks & AV</span><span class="detail-symbol" aria-hidden="true"></span></summary>
+            <div class="evidence-body">
+              <h3 class="work-title">BEHIND THE<br>CONNECTION.</h3>
+              <p class="evidence-lead">The connection matters as much as the device.</p>
+              <p>My responsibilities included network and Wi-Fi support, VLANs, DNS, DHCP, and AV systems. I traced issues across devices and network services to identify what needed attention.</p>
+              <ul class="lifecycle" aria-label="Areas of network responsibility"><li>Wi-Fi & VLANs</li><li>DNS & DHCP</li><li>Connectivity</li><li>AV systems</li></ul>
+              <p class="tool-line">VLANs · Wi-Fi · DNS · DHCP · AV</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="context-strip"><p>Windows / macOS / Linux</p><p>English & Spanish</p><p>B.S. Computer Science</p></div>
+    </section>
 
-        // If service worker doesn't succeed in a reasonable amount of time,
-        // fallback to plaint <script> tag.
-        setTimeout(() => {
-          if (!scriptLoaded) {
-            console.warn(
-              'Failed to load app from service worker. Falling back to plain <script> tag.',
-            );
-            loadMainDartJs();
-          }
-        }, 4000);
-      });
-    } else {
-      // Service workers not supported. Just drop the <script> tag.
-      loadMainDartJs();
-    }
-  </script>
+    <section class="software section-wrap" id="software" aria-labelledby="software-heading">
+      <div class="software-grid">
+        <div class="software-intro">
+          <h2 id="software-heading">SOFTWARE,<br>TOO.</h2>
+          <h3>Sphere Software</h3>
+          <p class="project-role">Founder · 2026–present</p>
+          <p class="large-copy">A configurable commerce app for businesses, built around the POS they already use.</p>
+          <p>I lead product direction, requirements, and QA, and contribute to development using AI-assisted tools. Sphere is an ongoing, collaborative project.</p>
+          <details class="contribution">
+            <summary>What I bring to the project <span class="detail-symbol" aria-hidden="true"></span></summary>
+            <div><p>I translate business needs into app requirements, review customer flows, test changes, and work through implementation with AI assistance.</p><p>These screens document the current app interface. They are not a claim that payment, loyalty, or launch workflows are production-proven.</p></div>
+          </details>
+          <a class="text-link" href="https://github.com/hiramehg" target="_blank" rel="noopener noreferrer">My GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+      <figure class="product-evidence" id="sphere-gallery">
+        <div class="gallery-heading"><h3>A closer look.</h3><p>One app, different ways to browse.<br>Choose a screen, then open it for the details.</p></div>
+        <div class="product-stage" aria-label="Current Sphere app screenshots">
+          <span class="stage-word" aria-hidden="true">SPHERE</span>
+          <button class="screen-shot" type="button" data-screen-id="menu" data-image="assets/sphere-menu.jpg" data-title="Sphere — current menu" aria-label="Enlarge Sphere menu screenshot"><img src="assets/sphere-menu.jpg" width="507" height="1100" loading="lazy" alt="Current Sphere app menu showing categories and product cards in a generic test café."><span class="enlarge" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span></button>
+          <button class="screen-shot" type="button" data-screen-id="item" data-image="assets/sphere-item.jpg" data-title="Sphere — product customization" aria-label="Enlarge Sphere product customization screenshot"><img src="assets/sphere-item.jpg" width="507" height="1100" loading="lazy" alt="Current Sphere app product detail for a blueberry muffin with customization choices."><span class="enlarge" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span></button>
+          <button class="screen-shot" type="button" data-screen-id="grid" data-image="assets/sphere-grid.jpg" data-title="Sphere — product grid layout" aria-label="Enlarge Sphere product grid screenshot"><img src="assets/sphere-grid.jpg" width="506" height="1100" loading="lazy" alt="Current Sphere product grid with avocado toast, a blueberry muffin, espresso, and hot chocolate, using generic test data."><span class="enlarge" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span></button>
+          <button class="screen-shot" type="button" data-screen-id="categories" data-image="assets/sphere-categories.jpg" data-title="Sphere — category layout" aria-label="Enlarge Sphere category browsing screenshot"><img src="assets/sphere-categories.jpg" width="506" height="1100" loading="lazy" alt="Current Sphere category layout with large bakery, breakfast, coffee, and cold drink photographs in a generic test café."><span class="enlarge" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span></button>
+          <div class="stage-tools" hidden><span class="screen-count" aria-hidden="true">1 / 4</span><button class="replay-spread" type="button" aria-label="Replay the screen spread animation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg>Replay spread</button></div>
+        </div>
+        <div class="screen-choices" role="group" aria-label="Choose a Sphere screen" hidden><button type="button" data-screen="menu" aria-pressed="true">Browse the menu</button><button type="button" data-screen="item" aria-pressed="false">Customize an item</button><button type="button" data-screen="grid" aria-pressed="false">Product grid</button><button type="button" data-screen="categories" aria-pressed="false">Browse categories</button></div>
+        <p class="screen-note" aria-live="polite" hidden>Menu view: categories and product cards in the current app.</p>
+        <figcaption><span>Current development build · November 2026 · Generic test data</span><span>My work: product direction, requirements, QA, and AI-assisted development.</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="history section-wrap" id="background" aria-labelledby="background-heading">
+      <div class="history-heading">
+        <h2 id="background-heading">A LITTLE<br>ABOUT ME.</h2>
+        <img class="portrait" src="assets/hiram-portrait.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Hiram Hernandez">
+        <div class="history-copy"><p class="large-copy">My path into IT started with software.</p><p>I worked in Flutter and Dart before taking on IT operations. That brought me closer to the people using the technology: setting up devices, tracing network issues, and explaining the next step.</p><p>Today, I’m building Sphere, drawing on both my software background and hands-on IT experience. I’m based in Fort Worth, TX, and work in English and Spanish.</p><a class="text-link" href="#contact">Say hello <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+      </div>
+      <details class="career-disclosure"><summary>How I got here<span class="detail-symbol" aria-hidden="true"></span></summary>
+      <div class="career-list">
+        <article><p class="career-date">2022 — 2026</p><div><h3>IT Director</h3></div><p>Endpoint lifecycle, technical support, network operations, AV systems, and staff training. July 2022–July 2026.</p></article>
+        <article><p class="career-date">2020 — 2022</p><div><h3>Junior Software Developer</h3></div><p>Flutter/Dart development; Go, Flutter, and JavaScript testing, Azure/database work, and Git/GitHub. August 2020–May 2022.</p></article>
+        <article><p class="career-date">2022</p><div><h3>B.S. Computer Science</h3></div><p>Graduated May 2022.<br>Languages: English and Spanish.</p></article>
+      </div>
+      </details>
+    </section>
+
+    <section class="contact section-wrap" id="contact" aria-labelledby="contact-heading">
+      <div class="contact-grid"><h2 id="contact-heading">LET’S<br>TALK<span class="yellow">.</span></h2><div class="contact-info"><p class="large-copy">Want to talk about my work?</p><p>Ask me about Sphere, compare notes on IT, or say hello.</p><a class="email-link" href="mailto:hiramehg@icloud.com">hiramehg@icloud.com <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button class="copy-email" type="button">Copy email address</button><p class="copy-result sr-only" role="status" aria-live="polite"></p><a class="text-link" href="https://github.com/hiramehg" target="_blank" rel="noopener noreferrer">GitHub / hiramehg <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg><span class="sr-only"> (opens in a new tab)</span></a></div></div>
+      <footer><p>Hiram Hernandez · 2026</p><a href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></footer>
+    </section>
+  </main>
+  <dialog class="image-dialog" aria-labelledby="image-dialog-title"><div class="dialog-header"><h2 id="image-dialog-title">Sphere development screenshot</h2><button class="dialog-close" type="button" aria-label="Close screenshot">Close <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="dialog-image-wrap"><img width="507" height="1100" alt=""></div><p>Current development build · November 2026 · Generic test data</p></dialog>
 </body>
 </html>
