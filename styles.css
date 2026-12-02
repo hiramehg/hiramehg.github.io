@@ -315,7 +315,65 @@ nav{gap:13px;font-size:13px}
 .last-name{font-size:19.8vw}
 }
 
-@media print{.site-header,.hero-foot,.hero-link,.work-choices,.screen-choices,footer,.copy-email,.screen-shot .enlarge{display:none}
+/* A name and a real screen, side by side. The crop is an editorial detail;
+   the case study retains every screen in full, including without scripting. */
+.mobile-opening{padding-top:clamp(38px,4.5vw,78px);padding-bottom:22px}
+.mobile-opening .hero-layout{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,68px);max-width:1560px;margin:auto}
+.opening-byline{min-width:0}
+.mobile-opening .role,.case-label{font:400 14px/1.4 var(--font-body);letter-spacing:.04em}
+.mobile-opening .role{display:flex;align-items:center;gap:12px;margin-bottom:clamp(20px,2.2vw,36px);font-size:clamp(16px,1.3vw,21px);letter-spacing:.01em}
+.mobile-opening .role span:first-child{color:var(--yellow)}
+.mobile-opening h1{display:block}
+.mobile-opening .first-name,.mobile-opening .last-name{letter-spacing:-.025em;line-height:.84;padding:0 0 .035em;white-space:nowrap}
+.mobile-opening .first-name{font-size:clamp(66px,13vw,206px)}
+.mobile-opening .last-name{font-size:clamp(58px,11.95vw,190px)}
+.mobile-opening .hero-copy{font-size:clamp(17px,1.46vw,23px);max-width:41ch;margin:clamp(22px,2vw,34px) 0 0;line-height:1.45}
+.mobile-opening .hero-link{margin-top:16px;gap:18px;font-size:17px}
+.hero-link span{font-size:23px;color:var(--yellow)}
+.opening-proof{background:var(--yellow);color:var(--ink);margin:0;width:100%;position:relative;overflow:hidden}
+.proof-image{height:clamp(310px,33vw,532px);display:grid;place-items:start center;overflow:hidden;padding-top:clamp(25px,3.3vw,52px)}
+.proof-device{width:57%;position:relative;overflow:hidden;background:var(--paper);border:5px solid var(--ink);border-radius:clamp(20px,2vw,30px);transform:rotate(5deg);box-shadow:6px 5px 0 #161d2820}
+.proof-device img{width:100%;height:auto}
+.proof-grid{position:absolute;inset:0;transform:translateX(100%)}
+.proof-device[data-view=grid] .proof-grid{transform:translateX(0)}
+.proof-device[data-view=grid] .proof-categories{transform:translateX(-26%)}
+.proof-device img{transition:transform var(--scene) var(--ease-out)}
+.opening-proof figcaption{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 16px;border-top:1px solid var(--ink);background:var(--yellow);font-size:14px;line-height:1.4}
+.proof-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 3px;background:none;border:0;text-decoration:underline;text-underline-offset:4px}
+.proof-toggle:focus-visible{outline-offset:0}
+.proof-toggle .icon{width:18px;height:18px;transition:transform var(--quick) var(--ease-out)}
+.proof-toggle[data-back] .icon{transform:rotate(180deg)}
+.contact h2 .yellow{display:inline-block;transform-origin:50% 85%}
+.opening-foot{display:flex;justify-content:space-between;gap:14px;max-width:1560px;margin:clamp(24px,3.2vw,50px) auto 0;padding-top:12px;border-top:1px solid #ffffff58;font-size:14px}
+.case-label{display:block;margin-bottom:16px}
+.software-intro h2{font-size:clamp(90px,10vw,162px)}
+.software-intro h2 .case-label{color:#d6d8dd}
+.software-intro .large-copy{margin-top:0}
+.software-intro .project-role{margin-top:18px}
+.earlier-project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9vw;align-items:center}
+.earlier-title h2{font-size:clamp(54px,6.3vw,100px);line-height:.94}
+.earlier-title .case-label{color:var(--muted)}
+.earlier-copy{max-width:44ch}
+.earlier-copy p+p{margin-top:16px}
+.history{border-top:1px solid var(--line)}
+@media(max-width:700px){
+  .mobile-opening .hero-layout{grid-template-columns:1fr;gap:24px}
+  .mobile-opening h1{display:block}
+  .mobile-opening .role{margin-bottom:19px;font-size:16px}
+  .mobile-opening .first-name{font-size:clamp(78px,25.8vw,160px)}
+  .mobile-opening .last-name{font-size:clamp(55px,20.5vw,132px)}
+  .mobile-opening .hero-copy{max-width:41ch;margin-top:16px}
+  .mobile-opening .hero-link{margin-top:5px}
+  .proof-image{height:clamp(182px,50vw,275px);padding-top:15px}
+  .proof-device{width:52%;max-width:238px;border-width:4px;border-radius:18px}
+  .opening-proof figcaption{padding:0 12px;font-size:13px}
+  .opening-foot{margin-top:20px;font-size:13px}
+  .software-intro h2{font-size:clamp(76px,20vw,110px);margin-bottom:26px}
+  .earlier-project{grid-template-columns:1fr;gap:24px}
+  .earlier-title h2{font-size:clamp(54px,12vw,76px)}
+}
+@media print{.opening-proof,.opening-foot{display:none}.mobile-opening .hero-layout{display:block}.mobile-opening .first-name,.mobile-opening .last-name{font-size:54px}
+.site-header,.hero-foot,.hero-link,.work-choices,.screen-choices,footer,.copy-email,.screen-shot .enlarge{display:none}
 body{font-size:11pt}
 .hero,.software,.contact{background:white;color:black}
 .hero{padding:0 0 20px}

@@ -31,7 +31,7 @@ const easing = getComputedStyle(root).getPropertyValue('--ease-out').trim();
 const quickDuration = parseFloat(getComputedStyle(root).getPropertyValue('--quick'));
 const introDuration = parseFloat(getComputedStyle(root).getPropertyValue('--intro'));
 function play(element, keyframes, options = {}) {
-  if (motionPreference.matches || root.classList.contains('keyboard-input') || !element.animate) return;
+  if (document.hidden || motionPreference.matches || root.classList.contains('keyboard-input') || !element.animate) return;
   element.getAnimations().forEach(animation => animation.cancel());
   const animation = element.animate(keyframes, { duration: quickDuration, easing, ...options });
   activeAnimations.add(animation);
@@ -45,21 +45,35 @@ function introduce() {
     play(letter, [{ transform: 'translateY(105%)' }, { transform: 'translateY(0)' }], { duration: introDuration, delay: index * 40, fill: 'backwards' });
   });
   play(document.querySelector('.surname-text'), [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: introDuration, delay: 120, fill: 'backwards' });
+  play(document.querySelector('.proof-device'), [
+    { transform: 'translate(8%, 24%) rotate(13deg)' },
+    { transform: 'translate(0, 0) rotate(5deg)' }
+  ], { duration: introDuration, delay: 70, fill: 'backwards' });
 }
 document.fonts.ready.then(() => { if (window.scrollY < 20) introduce(); });
 
-// Native disclosures are the no-script fallback; selection adds a stable work canvas.
-const evidence = [...document.querySelectorAll('.evidence-list details')];
-const workButtons = [...document.querySelectorAll('[data-work]')];
-evidence.forEach((detail, index) => { detail.open = true; detail.hidden = index !== 0; });
-document.querySelector('.evidence-list').classList.add('is-explorable');
-document.querySelector('.work-choices').hidden = false;
-workButtons.forEach(button => button.addEventListener('click', event => {
-  if (button.getAttribute('aria-pressed') === 'true') return;
-  workButtons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
-  evidence.forEach(detail => { detail.hidden = detail.id !== button.dataset.work; });
-  if (event.detail !== 0) play(document.getElementById(button.dataset.work).querySelector('.evidence-body'), [{ opacity: .4, transform: 'translateX(12px)' }, { opacity: 1, transform: 'translateX(0)' }]);
-}));
+// Two real catalog layouts in the same frame; nothing advances on a timer.
+const device = document.querySelector('.proof-device');
+const proofToggle = document.querySelector('.proof-toggle');
+const productImage = device.querySelector('.proof-grid');
+const categoryImage = device.querySelector('.proof-categories');
+function enableProofSwitch() {
+  if (!productImage.naturalWidth) return;
+  productImage.setAttribute('aria-hidden', 'true');
+  productImage.hidden = false;
+  proofToggle.hidden = false;
+}
+productImage.addEventListener('load', enableProofSwitch, { once: true });
+if (productImage.complete) enableProofSwitch();
+proofToggle.addEventListener('click', () => {
+  const products = device.dataset.view === 'categories';
+  device.dataset.view = products ? 'grid' : 'categories';
+  categoryImage.setAttribute('aria-hidden', String(products));
+  productImage.setAttribute('aria-hidden', String(!products));
+  document.querySelector('.proof-label').textContent = products ? 'Product grid' : 'Categories';
+  proofToggle.querySelector('span').textContent = products ? 'See categories' : 'See products';
+  proofToggle.toggleAttribute('data-back', products);
+});
 
 const stage = document.querySelector('.product-stage');
 const screenButtons = [...document.querySelectorAll('[data-screen]')];
@@ -110,6 +124,17 @@ if ('IntersectionObserver' in window) {
     spreadScreens();
   }, { threshold: .35 });
   galleryObserver.observe(stage);
+  // The final yellow full stop lands once, leaving links and lettering still.
+  const fullStop = document.querySelector('#contact-heading .yellow');
+  const contactObserver = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    contactObserver.disconnect();
+    play(fullStop, [
+      { transform: 'translate(.78em, -.38em) rotate(-32deg)', opacity: .45 },
+      { transform: 'translate(0, 0) rotate(0)', opacity: 1 }
+    ], { duration: 520 });
+  }, { threshold: .65 });
+  contactObserver.observe(document.querySelector('#contact-heading'));
 }
 screenButtons.forEach(button => button.addEventListener('click', event => {
   if (button.getAttribute('aria-pressed') === 'true') return;
@@ -123,12 +148,24 @@ const dialogImage = imageDialog.querySelector('img');
 let screenshotTrigger;
 document.querySelectorAll('[data-image]').forEach(button => button.addEventListener('click', event => {
   screenshotTrigger = button;
+  const from = button.querySelector('img').getBoundingClientRect();
   dialogImage.src = button.dataset.image;
   dialogImage.alt = button.querySelector('img').alt;
   document.querySelector('#image-dialog-title').textContent = button.dataset.title;
   imageDialog.showModal();
-  document.querySelector('.dialog-close').focus();
-  if (event.detail !== 0) play(imageDialog, [{ opacity: .6, transform: 'scale(.97)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 200 });
+  imageDialog.scrollTop = 0;
+  document.querySelector('.dialog-close').focus({ preventScroll: true });
+  if (event.detail !== 0) {
+    const shell = imageDialog.getBoundingClientRect();
+    const to = dialogImage.getBoundingClientRect();
+    const scale = to.width ? from.width / to.width : 1;
+    const dx = from.left - shell.left - (to.left - shell.left) * scale;
+    const dy = from.top - shell.top - (to.top - shell.top) * scale;
+    play(imageDialog, [
+      { transformOrigin: '0 0', transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: .75 },
+      { transformOrigin: '0 0', transform: 'none', opacity: 1 }
+    ], { duration: 320 });
+  }
 }));
 document.querySelector('.dialog-close').addEventListener('click', () => imageDialog.close());
 imageDialog.addEventListener('click', event => {
@@ -136,7 +173,10 @@ imageDialog.addEventListener('click', event => {
   const rect = imageDialog.getBoundingClientRect();
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) imageDialog.close();
 });
-imageDialog.addEventListener('close', () => screenshotTrigger?.focus());
+imageDialog.addEventListener('close', () => {
+  imageDialog.getAnimations().forEach(animation => animation.cancel());
+  screenshotTrigger?.focus({ preventScroll: true });
+});
 
 const copyButton = document.querySelector('.copy-email');
 const copyResult = document.querySelector('.copy-result');
